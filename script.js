@@ -78,7 +78,7 @@
   if (location.protocol === "http:" || location.protocol === "https:") {
     fetch("assets/resume.pdf", { method: "HEAD" }).then(response => {
       if (response.ok && (response.headers.get("content-type") || "").includes("pdf")) {
-        document.querySelectorAll(".resume-link").forEach(a => { a.hidden = false; });
+        document.querySelectorAll(".resume-link").forEach(a => { a.hidden = false; a.download = "Sourav_Mandal_Product_Manager_Resume.pdf"; });
       }
     }).catch(() => {});
   }
