@@ -31,17 +31,86 @@
   links.addEventListener("click", event => { if (event.target.closest("a")) closeMenu(); });
   window.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
 
-  const expand = document.querySelector(".expand-projects");
-  const projects = [...document.querySelectorAll(".project-card details")];
-  function updateExpand() {
-    expand.textContent = projects.every(item => item.open) ? "Collapse all projects ↑" : "Expand all projects ↓";
-  }
-  expand.addEventListener("click", () => {
-    const open = !projects.every(item => item.open);
-    projects.forEach(item => { item.open = open; });
-    updateExpand();
+  // Product project details popup
+const projectPopup = document.createElement("dialog");
+projectPopup.id = "project-popup";
+projectPopup.setAttribute("aria-labelledby", "popup-title");
+
+projectPopup.innerHTML = `
+  <div class="project-popup-header">
+    <div>
+      <span class="tag" id="popup-category"></span>
+      <h2 id="popup-title"></h2>
+    </div>
+    <button type="button" class="popup-close"
+      aria-label="Close project details">×</button>
+  </div>
+  <div class="project-popup-content"></div>
+`;
+
+document.body.appendChild(projectPopup);
+
+const popupContent = projectPopup.querySelector(".project-popup-content");
+const popupClose = projectPopup.querySelector(".popup-close");
+
+let activeProject = null;
+
+document.querySelector(".expand-projects")?.remove();
+
+document.querySelectorAll(".project-card").forEach(card => {
+  const details = card.querySelector("details");
+  const summary = details.querySelector("summary");
+  const content = details.querySelector(".detail-content");
+
+  summary.setAttribute("aria-haspopup", "dialog");
+
+  summary.addEventListener("click", event => {
+    event.preventDefault();
+
+    if (projectPopup.open) return;
+
+    activeProject = { details, summary, content };
+
+    projectPopup.querySelector("#popup-title").textContent =
+      card.querySelector("h3").textContent;
+
+    projectPopup.querySelector("#popup-category").textContent =
+      card.querySelector(".tag").textContent;
+
+    popupContent.appendChild(content);
+
+    projectPopup.showModal();
+    projectPopup.scrollTop = 0;
+    popupClose.focus();
   });
-  projects.forEach(item => item.addEventListener("toggle", updateExpand));
+});
+
+popupClose.addEventListener("click", () => {
+  projectPopup.close();
+});
+
+projectPopup.addEventListener("click", event => {
+  if (event.target === projectPopup) {
+    const rect = projectPopup.getBoundingClientRect();
+
+    if (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    ) {
+      projectPopup.close();
+    }
+  }
+});
+
+projectPopup.addEventListener("close", () => {
+  if (activeProject) {
+    activeProject.details.appendChild(activeProject.content);
+    activeProject.summary.focus();
+    activeProject = null;
+  }
+});
 
   const dialog = document.querySelector("#lightbox");
   let lastButton = null;
