@@ -408,3 +408,71 @@ html:has(#project-popup[open]) {
 #experience .history div:has(> .shot):not(:has(> :not(.shot))) {
   display: none;
 }
+
+
+/* Hero Profile Photograph */
+
+#home .hero-art {
+  position: relative;
+  isolation: isolate;
+}
+
+#home .hero-portrait {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  width: min(88%, 420px);
+  height: 92%;
+  max-height: 420px;
+  object-fit: contain;
+  object-position: center bottom;
+  z-index: 2;
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 75%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 75%,
+    transparent 100%
+  );
+}
+
+/* Abstract background effects */
+
+#home .hero-art .art-glow {
+  z-index: 0;
+  opacity: 1;
+}
+
+#home .hero-art .ring,
+#home .hero-art .satellite {
+  z-index: 1;
+}
+
+/* Floating experience cards */
+
+#home .hero-art .float-card {
+  z-index: 4;
+}
+
+#home .hero-art .art-caption {
+  z-index: 5;
+}
+
+/* Mobile portrait layout */
+
+@media (max-width: 640px) {
+  #home .hero-portrait {
+    width: 85%;
+    height: 90%;
+    bottom: 5%;
+    max-height: 320px;
+  }
+}
