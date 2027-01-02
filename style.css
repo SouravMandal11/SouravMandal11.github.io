@@ -389,3 +389,11 @@ html:has(#project-popup[open]) {
     padding: 18px;
   }
 }
+
+
+/* Project popup text alignment */
+
+#project-popup .detail-content p,
+#project-popup .detail-content li {
+  text-align: left;
+}
