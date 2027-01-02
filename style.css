@@ -476,3 +476,34 @@ html:has(#project-popup[open]) {
     max-height: 320px;
   }
 }
+
+/* Hero portrait refinement */
+
+#home .hero-portrait {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 82%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 82%,
+    transparent 100%
+  );
+}
+
+#home .hero-art .ring {
+  opacity: 0.45;
+}
+
+@media (min-width: 900px) {
+  #home .hero-portrait {
+    width: min(96%, 450px);
+    height: 108%;
+    max-height: 450px;
+    bottom: 2%;
+  }
+}
