@@ -397,3 +397,14 @@ html:has(#project-popup[open]) {
 #project-popup .detail-content li {
   text-align: left;
 }
+
+
+/* Hide empty experience screenshot sections */
+
+#experience .history .shot {
+  display: none;
+}
+
+#experience .history div:has(> .shot):not(:has(> :not(.shot))) {
+  display: none;
+}
