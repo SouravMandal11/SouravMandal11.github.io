@@ -31,3 +31,18 @@ dialog{width:min(920px,94vw);max-height:90vh;background:var(--card);border:1px s
   object-fit: contain;
   flex-shrink: 0;
 }
+/* Company logo refinements */
+.company-strip .company-logo[src$="jiogames.png"] {
+  object-fit: cover;
+  object-position: left center;
+  border-radius: 50%;
+}
+
+[data-theme="dark"] .company-strip .company-logo[src$="criticalx.png"] {
+  filter: invert(1);
+}
+
+.company-strip .company-logo[src$="bluestacks.PNG"] {
+  object-fit: cover;
+  border-radius: 6px;
+}
